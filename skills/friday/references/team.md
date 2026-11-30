@@ -25,5 +25,5 @@
 - Each handoff includes goal, inputs and paths, acceptance criteria, owned changes, authorization, revision or snapshot, report destination, and stopping condition.
 - Forward source evidence, not just conclusions. Return results, changed files, checks, and unresolved issues.
 
-- Friday maintains the task summary when coordinating; the engineering lead owns it for direct engineering-delivery invocation. Specialists return separate reports rather than editing the shared record.
+- The main-context engineering lead owns the engineering task record; Friday owns other coordinated task summaries. Specialists return separate reports rather than editing the shared record.
 - Role rules do not create a sandbox, scheduler, or hard spending limit.

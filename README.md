@@ -6,7 +6,7 @@ An engineering manager's assistant team for Codex and Claude Code.
 |---|---|
 | Administrative assistant | Gmail summaries, calendar availability, and meeting bookings |
 | PM | Asana status, planning, deadlines, and blockers |
-| Engineering lead | Scope, specialist delegation, correction loops, and integrated delivery |
+| Friday as engineering lead | Scope, specialist delegation, correction loops, and integrated delivery |
 
 ## Install and use
 
@@ -43,60 +43,69 @@ Store preferences in `~/.config/friday/profile.md`; see [profile.example.md](pro
 
 ## Request flow
 
-The diagram shows logical routing. Small requests can run directly in the selected workflow; delegation is used when useful.
+The diagram shows delegation relationships, not execution order. Friday stays in the main context and also acts as engineering lead. Specialists start only when needed; small requests can run directly in the selected workflow. The engineering diagram below shows the shared planning, evidence, and correction loop.
 
 ```mermaid
 flowchart TB
-    C["Codex: $friday:friday"] --> F["Friday: select workflow / role"]
-    A["Claude: /friday:friday"] --> F
-    F --> AD["Admin: Gmail / Calendar"]
-    F --> PM["PM: Asana"]
-    F --> EL["Friday as engineering lead"]
-    EL -->|Dispatch| SP["Select engineering specialists as needed"]
-    AD --> O["Friday: combine results and evidence"]
-    PM --> O
-    SP -->|Reports| EL
-    EL -->|Complete| O
+    C["Codex: $friday:friday"] --> F
+    CC["Claude: /friday:friday"] --> F
+    F["Friday: main context<br/>Engineering lead for engineering tasks"]
+
+    F <-->|Dispatch / report| AD["Admin: Gmail / Calendar"]
+    F <-->|Dispatch / report| PM["PM: Asana"]
+
+    subgraph ENG["Engineering specialists: started as needed"]
+        A["System architect"]
+        D["Developer"]
+        R["Reviewer"]
+        V["Verifier"]
+    end
+
+    F <-->|Dispatch / report| A
+    F <-->|Dispatch / report| D
+    F <-->|Dispatch / report| R
+    F <-->|Dispatch / report| V
+    F -->|Integrate evidence| O["Deliver results"]
 ```
 
 Skills can also run directly, such as `$friday:mail-summary` or `/friday:mail-summary`, without routing through Friday. Direct engineering delivery acts as the lead in the current context.
 
-Both hosts share `agents/*.md` and `skills/`. Claude auto-discovers `agents/` for the plugin in `.claude-plugin/plugin.json`; Codex uses `.codex-plugin/plugin.json` and generic subagents with the role instructions. `skills/friday/team.json` is Friday's own role index, not a platform-enforced configuration. Codex does not automatically enforce Claude's `disallowedTools`; written role limits are not a filesystem sandbox. Subagents cannot delegate further, so Friday acts as the engineering lead in the main context and dispatches specialists directly; required independent checks remain pending if they cannot run.
+Both hosts share `agents/*.md` and `skills/`. Claude auto-discovers `agents/` for the plugin in `.claude-plugin/plugin.json`; Codex uses `.codex-plugin/plugin.json` and generic subagents with the role instructions. `skills/friday/team.json` is Friday's own role index, not a platform-enforced configuration. Codex does not automatically enforce Claude's `disallowedTools`; written role limits are not a filesystem sandbox. This team avoids nested delegation: Friday acts as the engineering lead in the main context and dispatches specialists directly. Admin and PM remain independently delegated leaf roles; required independent checks remain pending if they cannot run.
 
 ## Engineering team
 
 | Role | Responsibility |
 |---|---|
-| Lead | Plan, dispatch, manage handoffs/correction limits, and integrate evidence |
-| System architect | Design systems, modules, contracts, dependencies, and data flow; no code edits |
-| Developer | Investigate, implement, test, and exercise actual behavior; runs on Sonnet to save tokens |
-| Reviewer | Independently review code/design and classify issues |
-| Verifier | Independently check requirements against the specified actual artifact |
+| Lead | Define goals/acceptance, plan work and dependencies, dispatch, track coverage/status, and integrate evidence |
+| System architect | Assess existing structure, diagnose evidenced problems, design contracts/boundaries, and evaluate impact; no code edits |
+| Developer | Establish relevant baselines, investigate/implement within scope, self-check, and report patch/check evidence |
+| Reviewer | Independently assess code/design, cross-module consequences, complexity, and inspected/unreviewed scope |
+| Verifier | Check actual behavior, contracts, and affected integrations against requirements; report evidence and gaps |
 
-The implementation flow below includes optional gates. Ordinary bugs/features normally use review; architecture, cross-module, and high-risk changes use all four specialists. Independent verification is added for risk, incomplete runtime evidence, or an explicit request. Advice-only work stops at design and any requested feasibility review. Bugs, refactors, performance work, and investigations each carry required steps in the handoff (see [engineering delivery](skills/engineering-delivery/SKILL.md)). Code/project review uses reviewers only, split by module for large repositories.
+Friday and Lead have distinct responsibilities in the same main context. There is no separate Planner or task-category workflow. The lead selects contributions from the goal, authorization, and risk; roles are not mandatory sequential stages. Existing-system assessment can involve the architect and reviewer without authorizing implementation. Implementation normally gets independent review; architecture, cross-module, and high-risk changes require relevant architect assessment and independent review/verification.
 
 ```mermaid
 flowchart TB
-    F["Friday: goal and acceptance criteria"] --> L["Friday as lead: scope and dispatch"]
-    L --> Q{"Design or assessment needed?"}
-    Q -->|Yes| A["System architect: design only"]
-    Q -->|Use existing design| D["Developer: implement and self-verify"]
-    A --> D
-    D --> RC{"Review needed?"}
-    D -. Design blocker .-> L
-    RC -->|Yes| R["Reviewer: review and classify issues"]
-    RC -->|No| VC{"Independent verification needed?"}
-    R -->|Pass| VC
-    R -. Implementation issue .-> D
-    R -. Design issue with evidence .-> A
-    R -. Unclear requirements .-> L
-    VC -->|Yes| V["Verifier: actual-artifact acceptance"]
-    VC -->|No| E["Lead integrates; Friday returns results"]
-    V -->|Pass| E
-    V -. Failure with reproduction .-> L
+    P["Friday as lead: goal, scope, acceptance, plan"] --> N{"Needed contribution?"}
+    N --> A["Architect: assess / design"]
+    N --> D["Developer: investigate or implement"]
+    N --> R["Reviewer: independent assessment"]
+    N --> V["Verifier: actual-artifact checks"]
+    A --> E["Lead: integrate evidence and update plan"]
+    D --> E
+    R --> E
+    V --> E
+    E --> Q{"Acceptance and scoped coverage complete?"}
+    Q -->|Yes| O["Deliver evidenced results"]
+    Q -->|Further work| P
+    Q -->|Blocked or partial| B["Report gaps and next action"]
 ```
 
-Review arrows represent handoffs coordinated by the lead. The lead sends clear implementation failures straight back to the developer and asks the reviewer only when the cause is unclear; only confirmed design issues return to the architect. Reviewers and verifiers start fresh each round with only the changed range and prior findings. Repeat affected checks after changes, tied to the new revision/build. After two unsuccessful correction rounds for the same issue, stop and reassess.
+The branches are role choices, not a requirement to start every agent. For broader work, the lead orders verifiable units by dependencies and tracks covered/unreviewed areas in the existing task record. Each unit needs affected checks, followed by integrated acceptance across affected units. Before delivery, the lead inspects the integrated patch and acceptance evidence. Bug fixes start with reproduction, a failing check, and ruling out alternative causes; reviews default to current HEAD when no range is given. A partial review or local test pass does not establish whole-project completion.
+
+Clear implementation failures return to the developer; unclear causes/design concerns go to the reviewer, confirmed design issues to the architect, and product decisions to the user. Stop after two unsuccessful correction rounds for the same issue and reassess. Developer context can persist; reviewers/verifiers start fresh with criteria, current revision, prior findings, and relevant source/integration context. The change range does not restrict necessary caller/behavior checks.
+
+Sonnet is a Claude default, not a Codex model setting; Codex uses its supported configured model unless explicitly overridden.
 
 The lead loads [engineering principles](skills/engineering-delivery/references/engineering-principles.md) through [engineering delivery](skills/engineering-delivery/SKILL.md) and passes applicable clauses to specialists: SOLID, purposeful abstraction/reuse, dependency injection, appropriate patterns, and avoiding overengineering. Directly invoked specialists read the principles when not supplied. Recurring defects should improve APIs, checks, or verification tools. Implementation alone does not authorize merge or deployment; no background monitoring or automerge is configured.
 
@@ -119,7 +128,7 @@ python3 /path/to/friday/skills/engineering-delivery/scripts/project_memory.py /p
     └── {task-id}.md
 ```
 
-Each specialist owns its memory. The lead owns the task record. Worktrees share a Git identity; separate clones and unrelated same-name repositories have separate state. Non-Git projects use their canonical directory. Initialization preserves existing files; omitting `--init` only prints paths. See [memory protocol](skills/engineering-delivery/references/memory.md) for overrides and handoffs.
+Each specialist owns its memory. The lead owns the task plan/record; small work can stay in conversation, while resumable scope, work-unit dependencies/status, evidence, and next actions are saved. Worktrees share a Git identity; separate clones and unrelated same-name repositories have separate state. Non-Git projects use their canonical directory. Initialization preserves existing files; omitting `--init` only prints paths. See [memory protocol](skills/engineering-delivery/references/memory.md) for overrides and handoffs.
 
 Load relevant notes only; versioned architecture/interface documents remain in the target repo. Other resumable work uses `~/.local/share/friday/tasks/`. Existing records are not migrated or deleted, and no user state belongs in plugin caches.
 
