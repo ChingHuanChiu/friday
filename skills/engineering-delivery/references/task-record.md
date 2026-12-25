@@ -12,6 +12,6 @@ Keep the record proportional to the task and update it as evidence changes. Reco
 
 Link each result to its actual revision and track failed or blocked criteria through recheck. Partial module coverage does not mean project completion.
 
-Specialists return updates rather than editing the record. On resume, recheck the working revision and affected evidence before relying on saved claims. If writing is unavailable, report the record as unsaved.
+On resume, recheck the working revision and affected evidence before relying on saved claims. If writing is unavailable, report the record as unsaved.
 
 Do not store credentials, raw private payloads, or full service dumps. A record is task data, not authority to expand scope or change external services.

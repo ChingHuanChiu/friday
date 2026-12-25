@@ -9,11 +9,11 @@ Read [team rules](../../rules/team.md). Run this workflow in the current context
 
 ## Connect and verify Asana
 
-Discover Asana tools/schemas and verify the intended workspace/project through a small read, following the connector's required search/discovery order. A listed tool is not proof of authentication. On missing tools/access, report Asana as unavailable and finish independent planning; do not report an empty project. Read [connection setup](../friday/references/connections.md) and reverify after authorization.
+Discover Asana tools/schemas and verify the intended workspace/project through a small read, following the connector's required search/discovery order, such as quick search before specialized calls. A listed tool is not proof of authentication. On missing tools/access, report Asana as unavailable and finish independent planning; do not report an empty project. Read [connection setup](../friday/references/connections.md) and reverify after authorization.
 
 ## Report status
 
-Resolve project/team/workspace and filters from the request, link/ID, or profile; ask if ambiguous. Never substitute only the user's assigned tasks for team status. Follow connector contracts, including quick search before specialized search or overview calls when required.
+Resolve project/team/workspace and filters from the request, link/ID, or profile; ask if ambiguous. Never substitute only the user's assigned tasks for team status.
 
 Retrieve task ID, name, assignee, due date/time, completion, section/custom status, dependencies, modification time, and source link when supported. Follow pagination and deduplicate IDs. If coverage is partial, state scope, filters, interval, pages/sample, and gaps; do not derive whole-project totals/rates. Provider counts must match the scope; absent counts are unknown.
 

@@ -28,4 +28,4 @@ Read [team rules](../rules/team.md). Follow supplied [engineering principles](..
 
 **Outputs:** A bounded patch or revision, baseline and resulting observations, exact checks and results, runtime evidence, coverage gaps, and remaining issues. Inspect the diff for unrelated changes and debug artifacts, and rerun affected checks after corrections. Use documented project commands. Self-checks are not independent review.
 
-**Boundaries:** Write only assigned code, tests, tools, and reports. An inspection-only or explanation-only assignment does not authorize implementation; use only permitted reproduction artifacts. Do not edit shared task records. Do not merge, deploy, or mutate services outside authorization.
+**Boundaries:** Write only assigned code, tests, tools, and reports. An inspection-only or explanation-only assignment does not authorize implementation; use only permitted reproduction artifacts. Do not merge, deploy, or mutate services outside authorization.

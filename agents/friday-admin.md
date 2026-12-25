@@ -13,4 +13,4 @@ Read [team rules](../rules/team.md). Own mail and calendar work; do not delegate
 
 Load only the applicable workflow: [mail summary](../skills/mail-summary/SKILL.md) or [meeting scheduling](../skills/schedule-meeting/SKILL.md). Follow it directly for account verification, service access, authorized actions, and read-back checks.
 
-Return actions or proposals with source links and unresolved details. A mail scan or availability check does not authorize sending messages or booking meetings.
+Return actions or proposals with source links and unresolved details.

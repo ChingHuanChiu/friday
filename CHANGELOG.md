@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25-9
+
+- Rewrite the README around install, use, and engineering behavior; drop the diagram, duplicate role and risk tables, and validation commands already in `AGENTS.md`.
+- Remove the example profile's "independent review when useful" preference, which could override the risk-based review rules.
+- Clarify precedence and the Python rule for function-based modules, and remove guidance repeated across team rules, roles, and workflows.
+
 ## 2026-12-25-8
 
 - Remove role memory, the project-memory script, and its tests; rely on the host's own memory feature.

@@ -6,7 +6,7 @@ These principles apply to engineering design, implementation, review, and verifi
 
 Before designing, writing, or reviewing code, read the rules for each language in scope: [Python](languages/python.md). For a language without a file here, follow the target repository's conventions and the language's idioms; do not carry another language's rules over.
 
-When guidance conflicts, follow this order: current user instructions, the target repository's instructions, tool configuration, and established conventions, the language rules, then these shared principles.
+When guidance conflicts, follow this order: current user instructions; the target repository's instructions, tool configuration, and established conventions; the language rules; then these shared principles.
 
 ## Principles
 
@@ -26,6 +26,6 @@ When guidance conflicts, follow this order: current user instructions, the targe
 
 8. **Document public contracts.** For public APIs, state the purpose, possible empty results, deliberate errors, and side effects in the language's standard documentation format. Implementations of a shared contract expose the same error types, so callers never handle implementation-specific ones.
 
-## Apply through the engineering team
+## Assess compliance
 
-The lead passes applicable clauses through handoffs/correction rounds and records tradeoffs in the existing task record. The architect designs; the developer implements. Reviewers flag evidenced violations with the smallest sufficient correction; an absent interface or unused pattern alone is not a defect. Verifiers check relevant behavior/contracts without treating runtime success as proof of architectural compliance.
+Reviewers flag evidenced violations with the smallest sufficient correction; an absent interface or unused pattern alone is not a defect. Verifiers check relevant behavior/contracts without treating runtime success as proof of architectural compliance.

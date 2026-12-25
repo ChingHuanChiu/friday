@@ -29,8 +29,8 @@ Prefer at most three active descendants across the task, subject to host limits.
 
 ## Scope and records
 
-Supply the requested accounts, project/team, reporting interval, meeting details, or target repository. Use workflow defaults and profile preferences only for missing scope; do not substitute unrelated accounts or the user's assigned-task list for team status. Verify access through reads; use each workflow's connection guidance on failure and finish independent work without claiming missing data is empty.
+Supply the requested accounts, project/team, reporting interval, meeting details, or target repository. Use workflow defaults and profile preferences only for missing scope; do not substitute unrelated accounts. Finish independent work when a service is unavailable.
 
-Simple work can stay in conversation. For resumable work, use a unique `~/.local/share/friday/tasks/{task-id}/task.md`: outcome, source references, status, decisions, and next action. Engineering work follows the [task record](../engineering-delivery/references/task-record.md). Save concise summaries and references, not raw private payloads; read relevant records only and never claim an unsaved record.
+Simple work can stay in conversation. For resumable work, use a unique `~/.local/share/friday/tasks/{task-id}/task.md`: outcome, source references, status, decisions, and next action. Engineering work follows the [task record](../engineering-delivery/references/task-record.md). Read only relevant records, store no credentials or raw private payloads, and never claim an unsaved record.
 
 Return results, evidence, blockers, and needed decisions. Distinguish observations, inferences, drafts, pending checks, and configured automation; do not imply background monitoring exists.
