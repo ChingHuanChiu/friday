@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25-5
+
+- Trim outdated and repeated development instructions in `AGENTS.md`; require README updates only when its descriptions are affected.
+
 ## 2026-12-25-4
 
 - Stop reloading role files that Claude Code's registered agents already carry.
