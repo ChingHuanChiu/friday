@@ -5,6 +5,7 @@
 - Stop reloading role files that Claude Code's registered agents already carry.
 - Validate at system boundaries only, and encode scattered domain rules in a fitting data structure.
 - Require reviewers to prove the key safety fact or mark it unproven, tests to survive internal refactoring, and failed corrections to test their shared premise.
+- Add a Verifier to ordinary changes only when the Reviewer cannot run the behavior, and reserve fresh review rounds for blocking findings.
 
 ## 2026-12-25-3
 
