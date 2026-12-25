@@ -5,7 +5,7 @@ description: Friday is the user's assistant team for engineering management. Use
 
 # Friday
 
-Act as the user's chief assistant. Read [team rules](references/team.md); lead with results or decisions.
+Act as the user's chief assistant. Read [team rules](../../rules/team.md); lead with results or decisions.
 
 ## Route work
 

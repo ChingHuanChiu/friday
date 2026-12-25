@@ -5,7 +5,7 @@ description: Report Asana project or team progress, blockers, deadlines, and del
 
 # Project status and planning
 
-Read [team rules](../friday/references/team.md). Run this workflow in the current context.
+Read [team rules](../../rules/team.md). Run this workflow in the current context.
 
 ## Connect and verify Asana
 

@@ -70,19 +70,28 @@ flowchart TB
 
 Skills can also run directly, such as `$friday:mail-summary` or `/friday:mail-summary`, without routing through Friday. Direct engineering delivery acts as the lead in the current context.
 
-Both hosts share `agents/*.md` and `skills/`. Claude auto-discovers `agents/` for the plugin in `.claude-plugin/plugin.json`; Codex uses `.codex-plugin/plugin.json` and generic subagents with the role instructions. `skills/friday/team.json` is Friday's own role index, not a platform-enforced configuration. Codex does not automatically enforce Claude's `disallowedTools`; written role limits are not a filesystem sandbox. This team avoids nested delegation: Friday acts as the engineering lead in the main context and dispatches specialists directly. Admin and PM remain independently delegated leaf roles; required independent checks remain pending if they cannot run.
+Both hosts share `agents/*.md`, `rules/`, and `skills/`. Claude auto-discovers `agents/` for the plugin in `.claude-plugin/plugin.json`; Codex uses `.codex-plugin/plugin.json` and generic subagents with the role instructions. `skills/friday/team.json` is Friday's own role index, not a platform-enforced configuration. Codex does not automatically enforce Claude's `disallowedTools`; written role limits are not a filesystem sandbox. This team avoids nested delegation: Friday acts as the engineering lead in the main context and dispatches specialists directly. Admin and PM remain independently delegated leaf roles; required independent checks remain pending if they cannot run.
 
 ## Engineering team
 
 | Role | Responsibility |
 |---|---|
 | Lead | Define goals/acceptance, plan work and dependencies, dispatch, track coverage/status, and integrate evidence |
-| System architect | Assess existing structure, diagnose evidenced problems, design contracts/boundaries, and evaluate impact; no code edits |
-| Developer | Establish relevant baselines, investigate/implement within scope, self-check, and report patch/check evidence |
-| Reviewer | Independently assess code/design, cross-module consequences, complexity, and inspected/unreviewed scope |
-| Verifier | Check actual behavior, contracts, and affected integrations against requirements; report evidence and gaps |
+| System architect | Assess existing structure, diagnose evidenced problems, design contracts/boundaries and their test boundaries, and evaluate impact; no code edits |
+| Developer | Establish relevant baselines, investigate/implement within scope, maintain automated tests, integrate assigned stages, and report patch/check evidence |
+| Reviewer | Independently assess code/design, test quality, cross-module consequences, complexity, and inspected/unreviewed scope |
+| Verifier | Derive independent scenarios and check actual behavior, contracts, and affected integrations against requirements; report evidence and gaps |
 
-Friday and Lead have distinct responsibilities in the same main context. There is no separate Planner or task-category workflow. The lead selects contributions from the goal, authorization, and risk; roles are not mandatory sequential stages. Existing-system assessment can involve the architect and reviewer without authorizing implementation. Implementation normally gets independent review; architecture, cross-module, and high-risk changes require relevant architect assessment and independent review/verification.
+Friday and Lead have distinct responsibilities in the same main context. There is no separate Planner or task-category workflow. The lead selects contributions from the goal, authorization, and risk; roles are not mandatory sequential stages. Existing-system assessment can involve the architect and reviewer without authorizing implementation. The highest applicable risk sets the default roles:
+
+| Task and risk | Default roles |
+|---|---|
+| Explanation or simple documentation edits | Lead directly |
+| Local logic, ordinary bugs, or role/workflow instruction changes | Developer, then independent Reviewer; Verifier when behavior needs independent execution |
+| Architecture, cross-module behavior, or API contracts | Architect, Developer, independent Reviewer and Verifier |
+| Permissions, sensitive data, data migrations, or deployment behavior | Same four roles, plus relevant security, compatibility, rollback, and authorized-environment checks |
+
+See [engineering delivery](skills/engineering-delivery/SKILL.md) for the full criteria, test and integration planning, and migration checks.
 
 ```mermaid
 flowchart TB
@@ -101,13 +110,13 @@ flowchart TB
     Q -->|Blocked or partial| B["Report gaps and next action"]
 ```
 
-The branches are role choices, not a requirement to start every agent. For broader work, the lead orders verifiable units by dependencies and tracks covered/unreviewed areas in the existing task record. Each unit needs affected checks, followed by integrated acceptance across affected units. Before delivery, the lead inspects the integrated patch and acceptance evidence. Bug fixes start with reproduction, a failing check, and ruling out alternative causes; reviews default to current HEAD when no range is given. A partial review or local test pass does not establish whole-project completion.
+The branches are role choices, not a requirement to start every agent. For broader work, the lead orders verifiable units by dependencies and tracks covered/unreviewed areas in the existing task record. Each unit needs affected checks, followed by integrated acceptance across affected units. Before delivery, the lead checks the final artifact against the [definition of done](skills/engineering-delivery/SKILL.md#definition-of-done). Bug fixes start with failure evidence and a focused regression check where practical; ambiguous, intermittent, or cross-module failures also require comparing plausible causes. Reviews default to current HEAD when no range is given. A partial review or local test pass does not establish whole-project completion.
 
-Clear implementation failures return to the developer; unclear causes/design concerns go to the reviewer, confirmed design issues to the architect, and product decisions to the user. Stop after two unsuccessful correction rounds for the same issue and reassess. Developer context can persist; reviewers/verifiers start fresh with criteria, current revision, prior findings, and relevant source/integration context. The change range does not restrict necessary caller/behavior checks.
+The developer reproduces failures, investigates root causes, and fixes implementation defects. The verifier handles independent reproduction or environment checks, the reviewer logic and impact analysis, the architect design decisions, and the user product decisions. Stop after two unsuccessful correction rounds for the same issue and reassess. Developer context can persist; reviewers/verifiers start fresh with criteria, current revision, prior findings, and relevant source/integration context. The change range does not restrict necessary caller/behavior checks. Specialists report version, coverage, result, evidence, and remaining work.
 
 Sonnet is a Claude default, not a Codex model setting; Codex uses its supported configured model unless explicitly overridden.
 
-The lead loads [engineering principles](skills/engineering-delivery/references/engineering-principles.md) through [engineering delivery](skills/engineering-delivery/SKILL.md) and passes applicable clauses to specialists: SOLID, purposeful abstraction/reuse, dependency injection, appropriate patterns, and avoiding overengineering. Directly invoked specialists read the principles when not supplied. Recurring defects should improve APIs, checks, or verification tools. Implementation alone does not authorize merge or deployment; no background monitoring or automerge is configured.
+The lead loads [engineering principles](rules/engineering.md) through [engineering delivery](skills/engineering-delivery/SKILL.md) and passes applicable clauses to specialists: SOLID, purposeful abstraction/reuse, dependency injection, appropriate patterns, and avoiding overengineering. Directly invoked specialists read the principles when not supplied. Recurring defects should improve APIs, checks, or verification tools. Implementation alone does not authorize merge or deployment; no background monitoring or automerge is configured.
 
 ### Project memory
 
@@ -137,10 +146,11 @@ Load relevant notes only; versioned architecture/interface documents remain in t
 | Path | Purpose |
 |---|---|
 | `agents/*.md` | Role ownership, restrictions, and outputs |
+| `rules/` | Shared team rules and engineering principles; loaded only through explicit links from skills and roles |
 | `skills/*/SKILL.md` | Workflow entry points and discovery metadata |
 | `skills/friday/team.json` | Friday-owned role index with plugin-root-relative paths |
-| `skills/friday/references/` | Shared team rules and connection setup |
-| `skills/engineering-delivery/references/` | Engineering principles and memory protocol |
+| `skills/friday/references/` | Connection setup |
+| `skills/engineering-delivery/references/` | Memory protocol |
 | `skills/engineering-delivery/scripts/` | Project-memory resolver and tests |
 | `.agents/plugins/`, `.codex-plugin/` | Codex marketplace and plugin manifests |
 | `.claude-plugin/` | Claude marketplace and plugin manifests (agents auto-discovered from `agents/`) |
