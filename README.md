@@ -88,13 +88,13 @@ The highest applicable risk sets the default roles:
 |---|---|
 | Explanation or simple documentation edits | Lead directly |
 | Local logic, ordinary bugs, or role/workflow instruction changes | Developer, then independent Reviewer; Verifier only when the Reviewer cannot run the changed behavior |
-| Architecture, cross-module behavior, or API contracts | Architect, Developer, independent Reviewer and Verifier |
+| Architecture, cross-module behavior, API contracts, replacements, upgrades, or release transitions | Architect, Developer, independent Reviewer and Verifier |
 | Permissions, sensitive data, data migrations, or deployment behavior | Same four roles, plus relevant security, compatibility, rollback, and authorized-environment checks |
 
 A fresh review round follows blocking findings, and fixes that change a contract or have wider effects. The lead confirms other fixes. Implementation alone does not authorize merge or deployment.
 
 - [Engineering delivery](skills/engineering-delivery/SKILL.md) defines planning, handoffs, corrections, and the definition of done.
-- [Engineering principles](rules/engineering.md) apply to every language. [Python rules](rules/languages/python.md) load only for Python work. The target repository's instructions and tool configuration override both.
+- [Engineering principles](rules/engineering.md) apply to every language. [Python rules](rules/languages/python.md) load only for Python work. The target repository's instructions, tool configuration, and established conventions override both.
 
 ### Project memory
 

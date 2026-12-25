@@ -11,6 +11,7 @@ Read this when work changes an interface or data format, replaces a system, upgr
 
 - Set readiness criteria, cutover steps, rollback triggers, a feasible recovery path, and post-cutover checks before an authorized cutover.
 - Identify irreversible steps, recovery limits, untested recovery paths, and missing evidence before proceeding.
+- Report irreversible steps and untested recovery paths to the user, and get explicit approval before executing them unless the user already accepted that specific risk.
 - Planning or testing these steps does not authorize production execution.
 
 ## Report the state

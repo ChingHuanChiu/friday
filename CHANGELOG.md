@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25-7
+
+- Give reviewers the definition of a blocking finding, and require a verifier or a partial result when the key safety fact is unproven.
+- Require user approval before irreversible steps or untested recovery paths, and classify replacements, upgrades, and release transitions as higher risk.
+- Keep existing Python module-level functions in place unless the task restructures them; respect established repository conventions, authorization checks, and destructive-operation safeguards.
+
 ## 2026-12-25-6
 
 - Correct conflicting guidance on README updates, review rounds, and role-file loading; state when to use engineering delivery.

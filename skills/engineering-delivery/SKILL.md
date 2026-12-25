@@ -28,13 +28,13 @@ Select only the contributions needed. Claude Code's registered agents already ca
 | Independently assess code/design, trace consequences, prioritize evidenced findings | [Reviewer](../../agents/friday-reviewer.md) |
 | Independently check actual behavior/contracts and affected integrations | [Verifier](../../agents/friday-verifier.md) |
 
-At entry, briefly state the selected roles, required checks, and reason in the conversation or existing task record. Use the highest applicable risk below; reclassify when investigation or changes expand the scope. File count alone does not establish risk. Adding an implementation or optional parameter within one module is a local logic change when existing callers are unaffected.
+At entry, briefly state the selected roles, required checks, and reason in the conversation or existing task record. Use the highest applicable risk below; reclassify when investigation or changes expand the scope. File count alone does not establish risk. Adding an implementation or optional parameter within one module is a local logic change when existing callers are unaffected and no higher-risk row applies.
 
 | Task and risk | Default roles and acceptance |
 |---|---|
 | Explanation or simple documentation edits with no role, workflow, contract, or executable behavior change | Lead directly; check accuracy and affected links |
 | Local logic changes, ordinary bugs, or role/workflow instruction changes within existing responsibilities | Developer, then independent Reviewer; developer runs relevant checks. Add Verifier only when the Reviewer cannot run the changed behavior |
-| Architecture, cross-module behavior, or API contract changes | Architect assessment, Developer, independent Reviewer and Verifier; check affected callers/contracts and integrated behavior |
+| Architecture, cross-module behavior, API contract changes, or other work covered by [compatibility and cutover](references/transitions.md) | Architect assessment, Developer, independent Reviewer and Verifier; check affected callers/contracts and integrated behavior |
 | Permissions, sensitive data handling, data migrations, or deployment behavior | Architect assessment, Developer, independent Reviewer and Verifier; include relevant security, compatibility, rollback, and authorized-environment checks |
 
 Assessment-only tasks select only the roles needed and may end without implementation. The plan selects the order; roles are not mandatory sequential stages. Review-only work covers the given range, or current HEAD when unspecified, and may use reviewers across scoped modules/callers; track coverage rather than assuming a partial review covers the project.
@@ -56,6 +56,7 @@ For parallel development, agree on shared contracts and dependencies first. Assi
   - A finding is blocking when it breaks an acceptance criterion or causes wrong behavior, data loss, or security exposure in realistic use. Reporting success for work that did not happen is always blocking.
   - For blocking findings, or fixes that change a contract or have wider effects, a fresh reviewer checks the original findings, the corrective diff, and affected callers. A fresh verifier reruns affected acceptance criteria when verification is required.
   - Report other findings, or have the developer fix them and the lead confirm the diff and checks without another review round.
+  - If the key safety fact remains unproven, add a verifier or report the work as partial.
   - Carry forward unaffected evidence only when the lead records why it still applies. A prior clean result never approves changed artifacts.
 - **Context:** Reuse developer context across corrections. Start reviewer/verifier contexts fresh with original requirements, current revision/build, prior findings, changed range, and relevant integration context. They may inspect affected callers or broader behavior. Load relevant memory without treating old conclusions as current evidence.
 
