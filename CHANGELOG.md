@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25-4
+
+- Stop reloading role files that Claude Code's registered agents already carry.
+- Validate at system boundaries only, and encode scattered domain rules in a fitting data structure.
+- Require reviewers to prove the key safety fact or mark it unproven, tests to survive internal refactoring, and failed corrections to test their shared premise.
+
 ## 2026-12-25-3
 
 - Require consistent error types across implementations of a shared contract; exempt Python tests from docstrings and apply the 100-column default only when a project sets none.

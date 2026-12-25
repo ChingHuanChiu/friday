@@ -21,7 +21,7 @@ For combined briefs, gather applicable mail, calendar, and project results and n
 
 ## Delegate
 
-Use native agent tools, never another host's CLI. Resolve Claude's registered plugin agent names (commonly `friday:friday-admin`); Codex uses generic subagents with the same canonical role files. Role-index paths are plugin-root-relative. Pass role instructions, applicable skill, tool restrictions, team rules/preferences, absolute plugin and target paths, and the task brief. Do not assume inherited skills or working directories.
+Use native agent tools, never another host's CLI. Resolve Claude's registered plugin agent names (commonly `friday:friday-admin`); Codex uses generic subagents with the same canonical role files. Role-index paths are plugin-root-relative. Pass the applicable skill, role instructions and tool restrictions the host does not load, team rules/preferences, absolute plugin and target paths, and the task brief. Do not assume inherited skills or working directories.
 
 For engineering, act as the lead yourself: run engineering delivery in this context, form a scope/acceptance-based plan, and dispatch its specialists directly. This team avoids nested delegation: Friday coordinates engineering in the main context rather than creating a separate lead subagent. Admin, PM, and engineering specialists are leaf agents. Do not preload all roles or memories. Without delegation, perform only permitted work directly and report required independent checks as pending.
 
