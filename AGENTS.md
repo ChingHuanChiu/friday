@@ -12,7 +12,7 @@
    claude plugin validate --strict .claude-plugin/marketplace.json
    ```
 
-7. For script changes, run the README test command. Never bundle credentials, virtual environments, or employer-specific hosts, repositories, or data.
+7. Never bundle credentials, virtual environments, or employer-specific hosts, repositories, or data.
 8. Report the changes, checks run, and remaining limitations. Commit, publish, or update installed plugins only within the user's authorization.
 
 `CLAUDE.md` imports this file for Claude Code. Keep all development instructions in `AGENTS.md`. These are checkout development instructions, not installed-plugin runtime context. Plugin validation may warn that root `CLAUDE.md` is not runtime context; this is expected.

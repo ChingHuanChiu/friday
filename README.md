@@ -96,15 +96,9 @@ A fresh review round follows blocking findings, and fixes that change a contract
 - [Engineering delivery](skills/engineering-delivery/SKILL.md) defines planning, handoffs, corrections, and the definition of done.
 - [Engineering principles](rules/engineering.md) apply to every language. [Python rules](rules/languages/python.md) load only for Python work. The target repository's instructions, tool configuration, and established conventions override both.
 
-### Project memory
+### Resumable work
 
-Engineering roles save lessons and resumable tasks under `~/.config/friday/projects/{name}-{identity-hash}/`. Worktrees share this state; separate clones do not. To print the paths for a repository without creating files, run:
-
-```sh
-python3 /path/to/friday/skills/engineering-delivery/scripts/project_memory.py /path/to/target-repo
-```
-
-Add `--init` to create missing files; existing files are preserved. Other resumable work uses `~/.local/share/friday/tasks/`. See the [memory protocol](skills/engineering-delivery/references/memory.md).
+Friday saves resumable tasks under `~/.local/share/friday/tasks/`; see the [task record](skills/engineering-delivery/references/task-record.md). It keeps no separate role memory, so any lasting memory comes from the host's own feature. Files that earlier versions saved under `~/.config/friday/projects/` are left untouched and no longer read.
 
 ## Structure
 
@@ -116,20 +110,13 @@ Add `--init` to create missing files; existing files are preserved. Other resuma
 | `skills/*/SKILL.md` | Workflow entry points and discovery metadata |
 | `skills/friday/team.json` | Friday-owned role index with plugin-root-relative paths |
 | `skills/friday/references/` | Connection setup |
-| `skills/engineering-delivery/references/` | Memory protocol, and compatibility and cutover checks |
-| `skills/engineering-delivery/scripts/` | Project-memory resolver and tests |
+| `skills/engineering-delivery/references/` | Task record, and compatibility and cutover checks |
 | `.agents/plugins/`, `.codex-plugin/` | Codex marketplace and plugin manifests |
 | `.claude-plugin/` | Claude marketplace and plugin manifests (agents auto-discovered from `agents/`) |
 
 ## Develop and update
 
 Follow [AGENTS.md](AGENTS.md).
-
-Memory helper tests (the only bundled script):
-
-```sh
-python3 -m unittest discover -s skills/engineering-delivery/scripts/tests -v
-```
 
 Validate manifests:
 

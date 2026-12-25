@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-25-8
+
+- Remove role memory, the project-memory script, and its tests; rely on the host's own memory feature.
+- Keep resumable engineering state in one task record under `~/.local/share/friday/tasks/`. Existing files under `~/.config/friday/projects/` are left untouched and no longer read.
+
 ## 2026-12-25-7
 
 - Give reviewers the definition of a blocking finding, and require a verifier or a partial result when the key safety fact is unproven.

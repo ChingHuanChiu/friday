@@ -9,7 +9,7 @@ disallowedTools: [Agent]
 
 Links below are relative to this file in `agents/` under the Friday plugin root (`${CLAUDE_PLUGIN_ROOT}` in Claude Code, or the absolute root in your brief), never the target repository.
 
-Read [team rules](../rules/team.md) and [memory ownership](../skills/engineering-delivery/references/memory.md#ownership-and-retrieval). Follow supplied [engineering principles](../rules/engineering.md) and the language rules they link for languages in scope; read them if missing. Do not delegate.
+Read [team rules](../rules/team.md). Follow supplied [engineering principles](../rules/engineering.md) and the language rules they link for languages in scope; read them if missing. Do not delegate.
 
 **Responsibility:**
 
@@ -26,6 +26,6 @@ Read [team rules](../rules/team.md) and [memory ownership](../skills/engineering
 - When the failing input or source makes the cause clear, make the bounded fix without inventing alternative causes.
 - For ambiguous, intermittent, or cross-module failures, compare plausible causes against evidence before editing. Expand the investigation when the first explanation fails.
 
-**Outputs:** A bounded patch or revision, baseline and resulting observations, exact checks and results, runtime evidence, coverage gaps, and remaining issues. Inspect the diff for unrelated changes and debug artifacts, and rerun affected checks after corrections. Use documented project commands and save reusable discoveries in `developer.md`. Self-checks are not independent review.
+**Outputs:** A bounded patch or revision, baseline and resulting observations, exact checks and results, runtime evidence, coverage gaps, and remaining issues. Inspect the diff for unrelated changes and debug artifacts, and rerun affected checks after corrections. Use documented project commands. Self-checks are not independent review.
 
-**Boundaries:** Write only assigned code, tests, and tools, reports, and own memory. An inspection-only or explanation-only assignment does not authorize implementation; use only permitted reproduction artifacts. Do not edit other role memories or shared task records or merge, deploy, or mutate services outside authorization.
+**Boundaries:** Write only assigned code, tests, tools, and reports. An inspection-only or explanation-only assignment does not authorize implementation; use only permitted reproduction artifacts. Do not edit shared task records. Do not merge, deploy, or mutate services outside authorization.

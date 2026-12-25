@@ -7,7 +7,7 @@ description: Plan, implement, review, and verify engineering work with independe
 
 Read [team rules](../../rules/team.md). Friday acts as lead in the current context, owning scope, planning, dispatch, corrections, and integrated delivery. The architect owns technical design; the developer owns implementation. Do not duplicate available specialists' work.
 
-Read [engineering principles](../../rules/engineering.md) on engineering entry, then only the language rules they link for languages in scope. Carry applicable clauses from both through handoffs. Other workflows do not load them; role memory cannot override them.
+Read [engineering principles](../../rules/engineering.md) on engineering entry, then only the language rules they link for languages in scope. Carry applicable clauses from both through handoffs. Other workflows do not load them; remembered notes cannot override them.
 
 ## Plan and assign responsibility
 
@@ -17,7 +17,7 @@ Read [engineering principles](../../rules/engineering.md) on engineering entry, 
 4. For substantial work, plan runnable increments with acceptance evidence at each stage. Establish a minimal end-to-end path early, then expand it. A passing component does not prove that the system is complete.
 5. For interface or data format changes, replacements, upgrades, data conversion, or release transitions, also follow [compatibility and cutover](references/transitions.md).
 
-Keep small work in the conversation as a single unit, and keep resumable plans in the [shared task record](references/memory.md). Adjust the plan when evidence changes; architecture and implementation details come from their owners. Involve the user for unresolved product or scope decisions, not routine steps already authorized.
+Keep small work in the conversation as a single unit, and keep resumable plans in the [shared task record](references/task-record.md). Adjust the plan when evidence changes; architecture and implementation details come from their owners. Involve the user for unresolved product or scope decisions, not routine steps already authorized.
 
 Select only the contributions needed. Claude Code's registered agents already carry their role files, so do not read or pass those files. On other hosts, locate the selected roles through [team.json](../friday/team.json):
 
@@ -49,7 +49,7 @@ For parallel development, agree on shared contracts and dependencies first. Assi
 
 ## Shared collaboration rules
 
-- **Handoff:** Follow the team handoff list. Add the design, owned files or worktree, memory paths, and the five report fields below or an absolute path to them. Prefer compact references over conversation copies.
+- **Handoff:** Follow the team handoff list. Add the design, owned files or worktree, and the five report fields below or an absolute path to them. Prefer compact references over conversation copies.
 - **Stable evidence:** Review/verification results apply to a fixed revision/build or patch/base. Pause shared-tree writers or use isolated artifacts. Each completed unit reruns affected checks; require integrated acceptance across affected units before claiming the overall goal complete.
 - **Correction:** Route by the evidence needed. The developer reproduces failures, investigates root causes, and fixes implementation defects. Use the verifier for independent reproduction or environment checks, the reviewer for logic and impact analysis, and the architect for design decisions. Product questions go to the user. After two unsuccessful correction rounds for the same issue, stop: write down the premise both fixes shared and test it before attempting another fix or redesign.
 - **Recheck after correction:** The developer reruns affected checks and supplies the updated revision.
@@ -58,7 +58,7 @@ For parallel development, agree on shared contracts and dependencies first. Assi
   - Report other findings, or have the developer fix them and the lead confirm the diff and checks without another review round.
   - If the key safety fact remains unproven, add a verifier or report the work as partial.
   - Carry forward unaffected evidence only when the lead records why it still applies. A prior clean result never approves changed artifacts.
-- **Context:** Reuse developer context across corrections. Start reviewer/verifier contexts fresh with original requirements, current revision/build, prior findings, changed range, and relevant integration context. They may inspect affected callers or broader behavior. Load relevant memory without treating old conclusions as current evidence.
+- **Context:** Reuse developer context across corrections. Start reviewer/verifier contexts fresh with original requirements, current revision/build, prior findings, changed range, and relevant integration context. They may inspect affected callers or broader behavior. Do not treat remembered conclusions as current evidence.
 
 Friday dispatches specialists directly. Start sequentially and parallelize only independent work with isolated artifacts, within host limits. Collect results and release workers through supported controls. Without delegation, label permitted combined-role work as single-agent and required independent checks as pending; never impersonate separate workers.
 
@@ -91,4 +91,4 @@ Distinguish local, reviewed, installed/deployed, and post-release-verified state
 
 Implementation alone does not authorize merge, deployment, publishing, or messages.
 
-For recurring defects, improve relevant API/module design or executable checks/tools within scope, then independently assess the improvement. Keep lessons in role memory, decisions in the shared task/repo, and establish reliable checking before expanding automation. Do not imply background monitoring exists.
+For recurring defects, improve relevant API/module design or executable checks/tools within scope, then independently assess the improvement. Keep decisions in the shared task record or repository, and establish reliable checking before expanding automation. Do not imply background monitoring exists.

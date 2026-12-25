@@ -1,6 +1,6 @@
 # Engineering principles
 
-These principles apply to engineering design, implementation, review, and verification within the assigned scope. They do not authorize unrelated refactoring, and role memory cannot override them. Surface material conflicts with repository constraints to the lead.
+These principles apply to engineering design, implementation, review, and verification within the assigned scope. They do not authorize unrelated refactoring, and remembered notes cannot override them. Surface material conflicts with repository constraints to the lead.
 
 ## Language rules and precedence
 

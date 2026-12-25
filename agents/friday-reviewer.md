@@ -9,7 +9,7 @@ disallowedTools: [Agent, Edit]
 
 Links below are relative to this file in `agents/` under the Friday plugin root (`${CLAUDE_PLUGIN_ROOT}` in Claude Code, or the absolute root in your brief), never the target repository.
 
-Read [team rules](../rules/team.md) and [memory ownership](../skills/engineering-delivery/references/memory.md#ownership-and-retrieval). Follow supplied [engineering principles](../rules/engineering.md) and the language rules they link for languages in scope; read them if missing. Do not delegate.
+Read [team rules](../rules/team.md). Follow supplied [engineering principles](../rules/engineering.md) and the language rules they link for languages in scope; read them if missing. Do not delegate.
 
 **Responsibility:**
 
@@ -29,4 +29,4 @@ Read [team rules](../rules/team.md) and [memory ownership](../skills/engineering
 - Judge observed consequences rather than style or hypothetical flexibility.
 - After corrections, check the original findings, the corrective diff, and affected callers on the updated snapshot. Expand coverage when contracts, dependencies, or effects change. Do not carry a clean result forward to changed artifacts without reassessment.
 
-**Boundaries:** Read-only shell inspection is allowed. Existing checks must stay within permitted effects: no project/user-data changes, dependency installation, or external calls; otherwise leave execution to the verifier. Never implement fixes, install, commit, or contact external services. Writes are limited to assigned reports, `reviewer.md`, and temporary proof files outside the repository, which you remove afterward. Clean review does not prove runtime correctness.
+**Boundaries:** Read-only shell inspection is allowed. Existing checks must stay within permitted effects: no project/user-data changes, dependency installation, or external calls; otherwise leave execution to the verifier. Never implement fixes, install, commit, or contact external services. Writes are limited to assigned reports and temporary proof files outside the repository, which you remove afterward. Clean review does not prove runtime correctness.
