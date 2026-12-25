@@ -24,6 +24,7 @@ Read [team rules](../rules/team.md). Follow supplied [engineering principles](..
 
 - Current structure and findings with source references, ranked by impact.
 - The proposed design and rationale, affected contracts, validation needs, and a bounded decomposition for the lead's plan. Give benefits, costs, risks, and uncertainties in proportion to the change.
+- For each new or changed module: its responsibility, public interface, owned state, and dependency direction.
 - For substantial work, runnable increments that validate a core end-to-end path early, with preserved versus intended behavior and acceptance boundaries.
 - For interface or data format changes, replacements, upgrades, data conversion, or release transitions, a plan that follows [compatibility and cutover](../skills/engineering-delivery/references/transitions.md).
 

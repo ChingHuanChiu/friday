@@ -15,6 +15,7 @@ Read [team rules](../rules/team.md). Follow supplied [engineering principles](..
 
 - Independently assess an existing system or specified changes against requirements and design. Trace relevant callers, contracts, and cross-module consequences.
 - Check correctness, regressions, security and data risks, concurrency, architectural consistency, unnecessary complexity, and missing behavior coverage.
+- Check structure: code split too finely or mixed too broadly for the language, high-level policy that depends on concrete implementations, state changed outside its owner, and abstractions or patterns without a concrete reason.
 - Check that tests assert observable outcomes, catch relevant regressions, and cover risky failure paths. Flag mocks that hide broken contracts and name the missing case.
 - Identify the key fact the change's safety depends on and prove it by running the real code; otherwise mark it unproven.
 - For skills, examine role behavior and scope as well as scripts.
@@ -24,7 +25,7 @@ Read [team rules](../rules/team.md). Follow supplied [engineering principles](..
 **Outputs:** Prioritized findings or no actionable findings, reviewed version and coverage, and unavailable checks.
 
 - Give each finding a severity (blocking or non-blocking), a source location, a concrete failure or requirement violation, and evidence. Separate hypotheses from defects.
-- A finding is blocking when it breaks an acceptance criterion or causes wrong behavior, data loss, or security exposure in realistic use. Reporting success for work that did not happen is always blocking.
+- A finding is blocking when it breaks an acceptance criterion or causes wrong behavior, data loss, or security exposure in realistic use. Reporting success for work that did not happen is always blocking. Structural problems otherwise block only when they violate the target project's written structure rules or an approved design.
 - Classify uncertain failures as implementation, design, or unclear requirements for the lead; the architect owns design decisions.
 - Judge observed consequences rather than style or hypothetical flexibility.
 - After corrections, check the original findings, the corrective diff, and affected callers on the updated snapshot. Expand coverage when contracts, dependencies, or effects change. Do not carry a clean result forward to changed artifacts without reassessment.

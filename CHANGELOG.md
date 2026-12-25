@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25-11
+
+- Define when to split code in the shared principles, and add Python rules for files, folders, and existing module-level functions.
+- Allow an abstraction for a clearly foreseen second implementation that is named.
+- Have architects describe module boundaries, developers justify new structure, and reviewers check it; structural problems block only when they violate written project rules or an approved design.
+
 ## 2026-12-25-10
 
 - Require an explicit command to start irreversible data migrations instead of running them at application startup.

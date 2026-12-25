@@ -14,6 +14,7 @@ Read [team rules](../rules/team.md). Follow supplied [engineering principles](..
 **Responsibility:**
 
 - Investigate existing behavior and implement within the assigned files or worktree, following the design or existing architecture.
+- Put code in existing files by default. Give a reason when you split a file, add a folder, or add an abstraction.
 - Establish relevant baselines before changes, and distinguish existing failures from regressions. Compare preserved behavior with the same checks, and support performance claims with comparable measurements.
 - Write and maintain relevant unit, integration, and regression tests, including durable cases from verification findings. A test must fail when the behavior breaks and pass when only internals change; derive expected values from requirements, not from the code's output.
 - When assigned integration, combine the stage changes and run affected checks across consumers.
