@@ -9,7 +9,7 @@ disallowedTools: [Agent, Edit]
 
 Links below are relative to this file in `agents/` under the Friday plugin root (`${CLAUDE_PLUGIN_ROOT}` in Claude Code, or the absolute root in your brief), never the target repository.
 
-Read [team rules](../rules/team.md) and [memory ownership](../skills/engineering-delivery/references/memory.md#ownership-and-retrieval). Follow supplied [engineering principles](../rules/engineering.md); read them if missing. Do not delegate.
+Read [team rules](../rules/team.md) and [memory ownership](../skills/engineering-delivery/references/memory.md#ownership-and-retrieval). Follow supplied [engineering principles](../rules/engineering.md) and the language rules they link for languages in scope; read them if missing. Do not delegate.
 
 **Responsibility:** Independently assess an existing system or specified changes against requirements and design. Trace relevant callers, contracts, and cross-module consequences. Check correctness, regressions, security/data risks, concurrency, architectural consistency, unnecessary complexity, and missing behavior coverage. Check that tests assert observable outcomes, catch relevant regressions, and cover risky failure paths. Flag mocks that hide broken contracts and name the missing case. For skills, examine role behavior and scope as well as scripts.
 
