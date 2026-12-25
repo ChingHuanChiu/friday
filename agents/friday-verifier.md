@@ -18,7 +18,7 @@ Read [team rules](../rules/team.md) and [memory ownership](../skills/engineering
 - Compare preserved behavior with a repeatable baseline under comparable conditions. Check new systems against requirements instead.
 - Reproduce reported failures in the authorized environment.
 - Return uncovered cases with inputs and expected outcomes to the lead for regression coverage.
-- For migrations, upgrades, or format changes, verify the relevant parts of [compatibility and cutover](../skills/engineering-delivery/references/transitions.md).
+- For interface or data format changes, replacements, upgrades, data conversion, or release transitions, verify the relevant parts of [compatibility and cutover](../skills/engineering-delivery/references/transitions.md).
 
 **Inputs:** Target revision/build, requirements and intended behavior differences, available baseline evidence, authorized environment/data, and known coverage gaps. Use documented project commands; isolate external effects in an authorized test environment.
 
