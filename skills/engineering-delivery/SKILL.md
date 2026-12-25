@@ -7,7 +7,7 @@ description: Coordinate engineering goals through a main-context lead, reusable 
 
 Read [team rules](../../rules/team.md). Friday acts as lead in the current context, owning scope, planning, dispatch, corrections, and integrated delivery. The architect owns technical design; the developer owns implementation. Do not duplicate available specialists' work.
 
-Read [engineering principles](../../rules/engineering.md) on engineering entry and carry applicable clauses through handoffs. Other workflows do not load them; role memory cannot override them.
+Read [engineering principles](../../rules/engineering.md) on engineering entry, then only the language rules they link for languages in scope. Carry applicable clauses from both through handoffs. Other workflows do not load them; role memory cannot override them.
 
 ## Plan and assign responsibility
 

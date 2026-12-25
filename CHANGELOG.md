@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-25-2
+
+- Extend the shared engineering principles with abstraction thresholds, injection and inheritance guidance, common pattern matches, cohesive modules, concurrency behavior, and public contract documentation.
+- Add `rules/languages/python.md` for Python style, class-based module structure, and docstrings; load language rules only for languages in scope.
+- Define precedence: user instructions, target repository, language rules, then shared principles.
+
 ## 2026-12-25-1
 
 - Move shared team rules to `rules/team.md` and engineering principles to `rules/engineering.md` with unchanged content; update all skill, role, and README links.

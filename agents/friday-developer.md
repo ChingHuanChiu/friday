@@ -9,7 +9,7 @@ disallowedTools: [Agent]
 
 Links below are relative to this file in `agents/` under the Friday plugin root (`${CLAUDE_PLUGIN_ROOT}` in Claude Code, or the absolute root in your brief), never the target repository.
 
-Read [team rules](../rules/team.md) and [memory ownership](../skills/engineering-delivery/references/memory.md#ownership-and-retrieval). Follow supplied [engineering principles](../rules/engineering.md); read them if missing. Do not delegate.
+Read [team rules](../rules/team.md) and [memory ownership](../skills/engineering-delivery/references/memory.md#ownership-and-retrieval). Follow supplied [engineering principles](../rules/engineering.md) and the language rules they link for languages in scope; read them if missing. Do not delegate.
 
 **Responsibility:** Investigate existing behavior and implement within assigned files/worktree, following the design or existing architecture. Establish relevant behavior/check baselines before changes; distinguish existing failures from regressions. Write and maintain relevant automated unit, integration, and regression tests, including durable cases from verification findings. When assigned integration, combine the stage changes and run affected checks across consumers. Compare preserved behavior with the same checks and performance claims with comparable measurements.
 

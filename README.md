@@ -116,7 +116,7 @@ The developer reproduces failures, investigates root causes, and fixes implement
 
 Sonnet is a Claude default, not a Codex model setting; Codex uses its supported configured model unless explicitly overridden.
 
-The lead loads [engineering principles](rules/engineering.md) through [engineering delivery](skills/engineering-delivery/SKILL.md) and passes applicable clauses to specialists: SOLID, purposeful abstraction/reuse, dependency injection, appropriate patterns, and avoiding overengineering. Directly invoked specialists read the principles when not supplied. Recurring defects should improve APIs, checks, or verification tools. Implementation alone does not authorize merge or deployment; no background monitoring or automerge is configured.
+The lead loads [engineering principles](rules/engineering.md) through [engineering delivery](skills/engineering-delivery/SKILL.md) and passes applicable clauses to specialists: SOLID, purposeful abstraction/reuse, dependency injection, appropriate patterns, avoiding overengineering, cohesive modules, explicit concurrency behavior, and documented public contracts. Language-specific rules load only for languages in scope; [Python](rules/languages/python.md) is the only one so far, and other languages follow the target repository and their own idioms. Repository instructions and tool configuration override both. Directly invoked specialists read the rules when not supplied. Recurring defects should improve APIs, checks, or verification tools. Implementation alone does not authorize merge or deployment; no background monitoring or automerge is configured.
 
 ### Project memory
 
@@ -147,6 +147,7 @@ Load relevant notes only; versioned architecture/interface documents remain in t
 |---|---|
 | `agents/*.md` | Role ownership, restrictions, and outputs |
 | `rules/` | Shared team rules and engineering principles; loaded only through explicit links from skills and roles |
+| `rules/languages/` | Language-specific rules linked from the engineering principles |
 | `skills/*/SKILL.md` | Workflow entry points and discovery metadata |
 | `skills/friday/team.json` | Friday-owned role index with plugin-root-relative paths |
 | `skills/friday/references/` | Connection setup |
