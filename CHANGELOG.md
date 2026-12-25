@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25-10
+
+- Require an explicit command to start irreversible data migrations instead of running them at application startup.
+
 ## 2026-12-25-9
 
 - Rewrite the README around install, use, and engineering behavior; drop the diagram, duplicate role and risk tables, and validation commands already in `AGENTS.md`.

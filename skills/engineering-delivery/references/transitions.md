@@ -11,6 +11,7 @@ Read this when work changes an interface or data format, replaces a system, upgr
 
 - Set readiness criteria, cutover steps, rollback triggers, a feasible recovery path, and post-cutover checks before an authorized cutover.
 - Identify and report irreversible steps, recovery limits, untested recovery paths, and missing evidence. Get explicit user approval before executing irreversible steps or relying on untested recovery, unless the user already accepted that specific risk.
+- Start irreversible data migrations with an explicit command, never automatically when the application starts or opens the data. Until the migration has run, new code should stop with a clear error on old data.
 - Planning or testing these steps does not authorize production execution.
 
 ## Report the state
