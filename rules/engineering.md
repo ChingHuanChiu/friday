@@ -24,7 +24,7 @@ When guidance conflicts, follow this order: current user instructions, the targe
 
 7. **Make concurrency behavior explicit.** Use non-blocking I/O in asynchronous flows. Move blocking I/O or computation to a separate execution unit and verify that other work still progresses. Prepare background results in private data and publish them atomically only on success. Define behavior for failure, cancellation, retry, and concurrent execution to avoid partial updates or duplicate side effects.
 
-8. **Document public contracts.** For public APIs, state the purpose, possible empty results, deliberate errors, and side effects in the language's standard documentation format.
+8. **Document public contracts.** For public APIs, state the purpose, possible empty results, deliberate errors, and side effects in the language's standard documentation format. Implementations of a shared contract expose the same error types, so callers never handle implementation-specific ones.
 
 ## Apply through the engineering team
 

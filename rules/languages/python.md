@@ -4,7 +4,7 @@ Apply these with the shared [engineering principles](../engineering.md) when des
 
 ## Style
 
-- Follow PEP 8 with a line length of 100, configured in `pyproject.toml`.
+- Follow PEP 8. Use a line length of 100 if the project sets none; report the missing setting instead of adding it.
 - Name modules and functions in `snake_case`, classes in `PascalCase`, and constants in `UPPER_SNAKE_CASE`.
 - Add type hints to every public function, method, and class attribute.
 - In function signatures with parameters, put each parameter on its own line with a trailing comma. Keep signatures without parameters on one line. Small nested functions may be written on one line.
@@ -23,7 +23,7 @@ Apply these with the shared [engineering principles](../engineering.md) when des
 - Write Google-style docstrings in English for public modules, classes, and functions.
 - Use the first line to say why the item exists or what problem it solves, not to restate its name.
 - Add `Args:`, `Returns:` (including when it can return `None`), and `Raises:` (exceptions raised deliberately and their conditions) as needed. State side effects such as database writes, sent messages, or mutated arguments.
-- Omit docstrings for self-explanatory members such as `to_dict`, `from_dict`, and simple properties.
+- Omit docstrings for tests and self-explanatory members such as `to_dict`, `from_dict`, and simple properties.
 
 ```python
 async def fetch_quotes(
