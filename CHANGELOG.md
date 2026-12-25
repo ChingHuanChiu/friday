@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25-3
+
+- Require consistent error types across implementations of a shared contract; exempt Python tests from docstrings and apply the 100-column default only when a project sets none.
+
 ## 2026-12-25-2
 
 - Extend the shared engineering principles with abstraction thresholds, injection and inheritance guidance, common pattern matches, cohesive modules, concurrency behavior, and public contract documentation.
