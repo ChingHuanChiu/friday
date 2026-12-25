@@ -3,6 +3,8 @@
 ## 2026-12-25-6
 
 - Correct conflicting guidance on README updates, review rounds, and role-file loading; state when to use engineering delivery.
+- Move migration and cutover checks to an on-demand reference, keep one handoff list, and split dense role and memory instructions into lists.
+- Shorten the README by linking to canonical engineering guidance.
 
 ## 2026-12-25-5
 
