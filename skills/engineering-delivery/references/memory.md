@@ -27,7 +27,15 @@ The JSON result gives the project directory, four memory paths, and tasks direct
 
 The main-context lead owns one engineering record, whether entered through Friday or direct engineering delivery. Simple work can use a brief in conversation; for resumable work, create a unique `tasks/{task-id}.md` and save current state before handoff or exit. Do not create a new workflow or mandatory document set for each task category.
 
-Keep goal/non-goals, authorization, acceptance criteria, repository/revision, design/decision references, covered/unreviewed scope, findings, correction count, evidence paths, and next action. For work spanning multiple units, add their boundaries, priorities, dependencies, owners, acceptance checks, and pending/in-progress/verified status. For each stage, link the test strategy and acceptance evidence to the relevant requirements and behavior baselines. For parallel work, record shared contracts, dependencies, the integration owner, the combined revision, and cross-module results. Track failed or blocked criteria through recheck. For relevant transitions, also record compatibility findings, cutover readiness/steps, rollback triggers and recovery limits, post-cutover checks, and whether they are planned, rehearsed, or actually executed in an authorized environment. New systems use requirements as their baseline; small tasks need no extra template. Link each result to its actual revision; partial module coverage does not mean project completion. Keep the record proportional to the task and update it as evidence changes.
+Keep the record proportional to the task and update it as evidence changes. Small tasks need no extra template. Record:
+
+- **Always:** goal and non-goals, authorization, acceptance criteria, repository and revision, design and decision references, covered and unreviewed scope, findings, correction count, evidence paths, and next action.
+- **Several units:** each unit's boundary, priority, dependencies, owner, acceptance checks, and pending, in-progress, or verified status.
+- **Stages:** the test strategy and acceptance evidence, linked to requirements and behavior baselines.
+- **Parallel work:** shared contracts, dependencies, the integration owner, the combined revision, and cross-module results.
+- **Transitions:** the findings, steps, and state described in [compatibility and cutover](transitions.md).
+
+Link each result to its actual revision and track failed or blocked criteria through recheck. Partial module coverage does not mean project completion.
 
 Specialists return updates rather than editing the shared record concurrently. Reports may stay in conversation or assigned artifacts; role memories hold reusable lessons, not authoritative batch status or current decisions. On resume, recheck the working revision and affected evidence before relying on saved completion claims. Existing records under `~/.local/share/friday/tasks/` remain untouched; resume them only when relevant and explicitly referenced.
 
