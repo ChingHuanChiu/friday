@@ -1,142 +1,81 @@
 # Friday
 
-An engineering manager's assistant team for Codex and Claude Code.
+An engineering manager's assistant team for Codex and Claude Code. Friday runs in your main conversation, routes each request, and starts specialists only when needed.
 
 | Role | Responsibility |
 |---|---|
+| Friday | Route requests; lead engineering work from scope to delivery |
 | Administrative assistant | Gmail summaries, calendar availability, and meeting bookings |
 | PM | Asana status, planning, deadlines, and blockers |
-| Friday as engineering lead | Scope, specialist delegation, correction loops, and integrated delivery |
+| System architect | Assess structure and design contracts; no code edits |
+| Developer | Investigate, implement, and maintain tests |
+| Reviewer | Independently assess code, design, and test quality |
+| Verifier | Independently check actual behavior against requirements |
 
-## Install and use
+## Install
 
-Keep the checkout in a directory named `friday`; the local marketplace points to it. No build is required. Run installation commands from that directory.
+Keep the checkout in a directory named `friday` and run these commands from it.
 
-### Codex
+Codex:
 
 ```sh
 codex plugin marketplace add "$PWD"
 codex plugin add friday@friday-local
 ```
 
-Open a new session:
-
-```text
-$friday:friday Summarize Asana tickets for team Platform.
-```
-
-### Claude Code
+Claude Code:
 
 ```sh
 claude plugin marketplace add "$PWD"
-claude plugin install friday@friday-local --scope user
+claude plugin install friday@friday-local
 ```
 
-Open a new session:
+Then open a new session.
+
+## Use
+
+Start with `$friday:friday` in Codex or `/friday:friday` in Claude Code:
 
 ```text
 /friday:friday Summarize today's Gmail.
+/friday:friday Summarize Asana tickets for team Platform.
 /friday:friday Fix this bug and arrange an independent review.
 ```
 
-Store preferences in `~/.config/friday/profile.md`; see [profile.example.md](profile.example.md). Keep credentials out of profiles and the plugin. Service workflows verify the intended account through reads and use [connection setup](skills/friday/references/connections.md) only when access is unavailable.
+You can also call a workflow directly: `mail-summary`, `schedule-meeting`, `project-status`, or `engineering-delivery`, for example `/friday:mail-summary`.
 
-## Request flow
+- **Preferences:** Optional. Copy [profile.example.md](profile.example.md) to `~/.config/friday/profile.md`. Never put credentials in it.
+- **Connections:** Gmail, Google Calendar, and Asana use the host's own integrations. See [connection setup](skills/friday/references/connections.md) if access fails.
 
-The diagram shows delegation relationships, not execution order. Friday stays in the main context and also acts as engineering lead. Specialists start only when needed; small requests can run directly in the selected workflow.
+## Engineering work
 
-```mermaid
-flowchart TB
-    C["Codex: $friday:friday"] --> F
-    CC["Claude: /friday:friday"] --> F
-    F["Friday: main context<br/>Engineering lead for engineering tasks"]
+Friday selects specialists by risk. Simple edits need none, ordinary fixes get a developer and an independent reviewer, and cross-module or sensitive changes use all four. It does not merge or deploy without your authorization.
 
-    F <-->|Dispatch / report| AD["Admin: Gmail / Calendar"]
-    F <-->|Dispatch / report| PM["PM: Asana"]
+- [Engineering delivery](skills/engineering-delivery/SKILL.md): role selection, corrections, and the definition of done.
+- [Engineering principles](rules/engineering.md): apply to every language; [Python rules](rules/languages/python.md) load only for Python work. The target repository's own conventions take precedence.
+- [Task records](skills/engineering-delivery/references/task-record.md): saved under `~/.local/share/friday/tasks/` only for work that must resume in another session. Friday keeps no other memory.
 
-    subgraph ENG["Engineering specialists: started as needed"]
-        A["System architect"]
-        D["Developer"]
-        R["Reviewer"]
-        V["Verifier"]
-    end
-
-    F <-->|Dispatch / report| A
-    F <-->|Dispatch / report| D
-    F <-->|Dispatch / report| R
-    F <-->|Dispatch / report| V
-    F -->|Integrate evidence| O["Deliver results"]
-```
-
-Skills can also run directly, such as `$friday:mail-summary` or `/friday:mail-summary`, without routing through Friday. Direct engineering delivery acts as the lead in the current context.
-
-Claude Code discovers `agents/` automatically. Codex uses generic subagents with the same role files and does not enforce Claude's `disallowedTools`; written role limits are not a filesystem sandbox.
-
-## Engineering team
-
-| Role | Responsibility |
-|---|---|
-| Lead (Friday) | Set scope and acceptance, plan, dispatch, and check the integrated result |
-| System architect | Assess structure and design contracts and boundaries; no code edits |
-| Developer | Investigate, implement, and maintain automated tests |
-| Reviewer | Independently assess code, design, and test quality |
-| Verifier | Independently check actual behavior against requirements |
-
-The highest applicable risk sets the default roles:
-
-| Task and risk | Default roles |
-|---|---|
-| Explanation or simple documentation edits | Lead directly |
-| Local logic, ordinary bugs, or role/workflow instruction changes | Developer, then independent Reviewer; Verifier only when the Reviewer cannot run the changed behavior |
-| Architecture, cross-module behavior, API contracts, replacements, upgrades, or release transitions | Architect, Developer, independent Reviewer and Verifier |
-| Permissions, sensitive data, data migrations, or deployment behavior | Same four roles, plus relevant security, compatibility, rollback, and authorized-environment checks |
-
-A fresh review round follows blocking findings, and fixes that change a contract or have wider effects. The lead confirms other fixes. Implementation alone does not authorize merge or deployment.
-
-- [Engineering delivery](skills/engineering-delivery/SKILL.md) defines planning, handoffs, corrections, and the definition of done.
-- [Engineering principles](rules/engineering.md) apply to every language. [Python rules](rules/languages/python.md) load only for Python work. The target repository's instructions, tool configuration, and established conventions override both.
-
-### Resumable work
-
-Friday saves resumable tasks under `~/.local/share/friday/tasks/`; see the [task record](skills/engineering-delivery/references/task-record.md). It keeps no separate role memory, so any lasting memory comes from the host's own feature. Files that earlier versions saved under `~/.config/friday/projects/` are left untouched and no longer read.
+Codex does not enforce the roles' `disallowedTools`; there, role limits are written instructions only.
 
 ## Structure
 
 | Path | Purpose |
 |---|---|
-| `agents/*.md` | Role ownership, restrictions, and outputs |
-| `rules/` | Shared team rules and engineering principles; loaded only through explicit links from skills and roles |
-| `rules/languages/` | Language-specific rules linked from the engineering principles |
-| `skills/*/SKILL.md` | Workflow entry points and discovery metadata |
-| `skills/friday/team.json` | Friday-owned role index with plugin-root-relative paths |
-| `skills/friday/references/` | Connection setup |
-| `skills/engineering-delivery/references/` | Task record, and compatibility and cutover checks |
-| `.agents/plugins/`, `.codex-plugin/` | Codex marketplace and plugin manifests |
-| `.claude-plugin/` | Claude marketplace and plugin manifests (agents auto-discovered from `agents/`) |
+| `agents/` | Role ownership, restrictions, and outputs |
+| `rules/` | Shared team, engineering, and language rules, loaded through explicit links |
+| `skills/` | Workflows and their references |
+| `skills/friday/team.json` | Role index for hosts that do not register `agents/` |
+| `.agents/plugins/`, `.codex-plugin/`, `.claude-plugin/` | Marketplace and plugin manifests |
 
-## Develop and update
+## Update, remove, and develop
 
-Follow [AGENTS.md](AGENTS.md).
+Pull the checkout, then open a new session. Claude Code reads the local checkout directly; for Codex, first run `codex plugin add friday@friday-local` again.
 
-Validate manifests:
-
-```sh
-claude plugin validate .claude-plugin/plugin.json
-claude plugin validate --strict .claude-plugin/marketplace.json
-```
-
-Update the host you use, then open a new session:
-
-```sh
-codex plugin add friday@friday-local
-claude plugin update friday@friday-local
-```
-
-## Remove
-
-Use the command for your host; user-owned preferences and records remain:
+Remove the plugin with the command for your host. Your profile and task records remain.
 
 ```sh
 codex plugin remove friday@friday-local
-claude plugin uninstall friday@friday-local --scope user --keep-data
+claude plugin uninstall friday@friday-local
 ```
+
+To change Friday, follow [AGENTS.md](AGENTS.md).

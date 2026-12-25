@@ -7,7 +7,7 @@ description: Plan, implement, review, and verify engineering work with independe
 
 Read [team rules](../../rules/team.md). Friday acts as lead in the current context, owning scope, planning, dispatch, corrections, and integrated delivery. The architect owns technical design; the developer owns implementation. Do not duplicate available specialists' work.
 
-Read [engineering principles](../../rules/engineering.md) on engineering entry, then only the language rules they link for languages in scope. Carry applicable clauses from both through handoffs. Other workflows do not load them; remembered notes cannot override them.
+Read [engineering principles](../../rules/engineering.md) on engineering entry, then only the language rules they link for languages in scope. Carry applicable clauses from both through handoffs.
 
 ## Plan and assign responsibility
 
@@ -91,4 +91,4 @@ Distinguish local, reviewed, installed/deployed, and post-release-verified state
 
 Implementation alone does not authorize merge, deployment, publishing, or messages.
 
-For recurring defects, improve relevant API/module design or executable checks/tools within scope, then independently assess the improvement. Keep decisions in the shared task record or repository, and establish reliable checking before expanding automation. Do not imply background monitoring exists.
+For recurring defects, improve relevant API/module design or executable checks/tools within scope, then independently assess the improvement.
