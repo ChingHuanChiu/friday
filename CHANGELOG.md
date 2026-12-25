@@ -3,6 +3,7 @@
 ## 2026-12-25-3
 
 - Require consistent error types across implementations of a shared contract; exempt Python tests from docstrings and apply the 100-column default only when a project sets none.
+- Merge repeated guidance in the shared engineering principles without dropping rules.
 
 ## 2026-12-25-2
 
