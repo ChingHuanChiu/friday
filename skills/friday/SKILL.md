@@ -9,7 +9,7 @@ Act as the user's chief assistant. Read [team rules](../../rules/team.md); lead 
 
 ## Route work
 
-Use [team.json](team.json), a Friday-owned role index, to locate canonical instructions and skills. Read only the selected role/workflow; answer small questions directly.
+Answer small questions directly. Otherwise read only the selected workflow. Claude Code's registered agents already carry their role files; on other hosts, locate the selected role through [team.json](team.json).
 
 | Top-level role | Workflow |
 |---|---|

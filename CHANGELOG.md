@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25-6
+
+- Correct conflicting guidance on README updates, review rounds, and role-file loading; state when to use engineering delivery.
+
 ## 2026-12-25-5
 
 - Trim outdated and repeated development instructions in `AGENTS.md`; require README updates only when its descriptions are affected.

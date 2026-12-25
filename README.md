@@ -112,7 +112,7 @@ flowchart TB
 
 The branches are role choices, not a requirement to start every agent. For broader work, the lead orders verifiable units by dependencies and tracks covered/unreviewed areas in the existing task record. Each unit needs affected checks, followed by integrated acceptance across affected units. Before delivery, the lead checks the final artifact against the [definition of done](skills/engineering-delivery/SKILL.md#definition-of-done). Bug fixes start with failure evidence and a focused regression check where practical; ambiguous, intermittent, or cross-module failures also require comparing plausible causes. Reviews default to current HEAD when no range is given. A partial review or local test pass does not establish whole-project completion.
 
-The developer reproduces failures, investigates root causes, and fixes implementation defects. The verifier handles independent reproduction or environment checks, the reviewer logic and impact analysis, the architect design decisions, and the user product decisions. Only blocking findings trigger a fresh review round; the lead confirms other fixes. After two unsuccessful correction rounds for the same issue, the team tests the premise both fixes shared before trying again. Developer context can persist; reviewers/verifiers start fresh with criteria, current revision, prior findings, and relevant source/integration context. The change range does not restrict necessary caller/behavior checks. Specialists report version, coverage, result, evidence, and remaining work.
+The developer reproduces failures, investigates root causes, and fixes implementation defects. The verifier handles independent reproduction or environment checks, the reviewer logic and impact analysis, the architect design decisions, and the user product decisions. A fresh review round follows blocking findings, and fixes that change a contract or have wider effects. The lead confirms other fixes. After two unsuccessful correction rounds for the same issue, the team tests the premise both fixes shared before trying again. Developer context can persist; reviewers/verifiers start fresh with criteria, current revision, prior findings, and relevant source/integration context. The change range does not restrict necessary caller/behavior checks. Specialists report version, coverage, result, evidence, and remaining work.
 
 Sonnet is a Claude default, not a Codex model setting; Codex uses its supported configured model unless explicitly overridden.
 
@@ -158,7 +158,7 @@ Load relevant notes only; versioned architecture/interface documents remain in t
 
 ## Develop and update
 
-Follow [AGENTS.md](AGENTS.md). Update this README and [CHANGELOG.md](CHANGELOG.md) with each change. Keep both plugin versions and the role index aligned.
+Follow [AGENTS.md](AGENTS.md).
 
 Memory helper tests (the only bundled script):
 

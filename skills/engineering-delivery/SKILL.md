@@ -1,6 +1,6 @@
 ---
 name: engineering-delivery
-description: Coordinate engineering goals through a main-context lead, reusable specialist roles, scoped work plans, independent assessment, and evidence-based acceptance.
+description: Plan, implement, review, and verify engineering work with independent specialists. Use when asked to fix a bug, build or refactor a feature, assess an architecture, or review code.
 ---
 
 # Engineering delivery
