@@ -28,7 +28,7 @@ Select only the contributions needed. Claude Code's registered agents already ca
 | Independently assess code/design, trace consequences, prioritize evidenced findings | [Reviewer](../../agents/friday-reviewer.md) |
 | Independently check actual behavior/contracts and affected integrations | [Verifier](../../agents/friday-verifier.md) |
 
-At entry, briefly state the selected roles, required checks, and reason in the conversation or existing task record. Use the highest applicable risk below; reclassify when investigation or changes expand the scope. File count alone does not establish risk.
+At entry, briefly state the selected roles, required checks, and reason in the conversation or existing task record. Use the highest applicable risk below; reclassify when investigation or changes expand the scope. File count alone does not establish risk. Adding an implementation or optional parameter within one module is a local logic change when existing callers are unaffected.
 
 | Task and risk | Default roles and acceptance |
 |---|---|
@@ -53,7 +53,7 @@ For parallel development, agree on shared contracts and dependencies first. Assi
 - **Stable evidence:** Review/verification results apply to a fixed revision/build or patch/base. Pause shared-tree writers or use isolated artifacts. Each completed unit reruns affected checks; require integrated acceptance across affected units before claiming the overall goal complete.
 - **Correction:** Route by the evidence needed. The developer reproduces failures, investigates root causes, and fixes implementation defects. Use the verifier for independent reproduction or environment checks, the reviewer for logic and impact analysis, and the architect for design decisions. Product questions go to the user. After two unsuccessful correction rounds for the same issue, stop: write down the premise both fixes shared and test it before attempting another fix or redesign.
 - **Recheck after correction:** The developer reruns affected checks and supplies the updated revision.
-  - A finding is blocking when it breaks an acceptance criterion or causes wrong behavior, data loss, or security exposure in realistic use.
+  - A finding is blocking when it breaks an acceptance criterion or causes wrong behavior, data loss, or security exposure in realistic use. Reporting success for work that did not happen is always blocking.
   - For blocking findings, or fixes that change a contract or have wider effects, a fresh reviewer checks the original findings, the corrective diff, and affected callers. A fresh verifier reruns affected acceptance criteria when verification is required.
   - Report other findings, or have the developer fix them and the lead confirm the diff and checks without another review round.
   - Carry forward unaffected evidence only when the lead records why it still applies. A prior clean result never approves changed artifacts.

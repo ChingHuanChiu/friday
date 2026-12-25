@@ -5,6 +5,7 @@
 - Correct conflicting guidance on README updates, review rounds, and role-file loading; state when to use engineering delivery.
 - Move migration and cutover checks to an on-demand reference, keep one handoff list, and split dense role and memory instructions into lists.
 - Shorten the README by linking to canonical engineering guidance.
+- Treat false success reports as blocking findings, and additive changes within one module as local logic.
 
 ## 2026-12-25-5
 
