@@ -5,7 +5,7 @@ description: Find calendar availability and book or update meetings when the use
 
 # Schedule a meeting
 
-Read [team rules](../friday/references/team.md). Run this workflow in the current context.
+Read [team rules](../../rules/team.md). Run this workflow in the current context.
 
 ## Connect and verify Google Calendar
 

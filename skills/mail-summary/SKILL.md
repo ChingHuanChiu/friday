@@ -5,7 +5,7 @@ description: Summarize Gmail messages into actions, decisions, and deadlines whe
 
 # Mail summary
 
-Read [team rules](../friday/references/team.md). Run this workflow in the current context.
+Read [team rules](../../rules/team.md). Run this workflow in the current context.
 
 ## Connect and verify Gmail
 

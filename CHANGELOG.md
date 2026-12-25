@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-25-1
+
+- Move shared team rules to `rules/team.md` and engineering principles to `rules/engineering.md` with unchanged content; update all skill, role, and README links.
+- Select engineering roles and acceptance checks by risk. Local logic and role/workflow instruction changes now default to independent review.
+- Add behavior baselines, runnable increments, test and integration planning, and compatibility/cutover/recovery checks to engineering delivery, specialist roles, and shared task records.
+- Scale bug investigation to evidence and uncertainty instead of always requiring two eliminated causes; clarify correction routing and rechecks.
+- Add a shared five-field specialist report format and a definition of done.
+- Align plugin versions at `0.2.0`.
+
 ## 2026-11-30-1
 
 - Define reusable engineering-role responsibilities, inputs, outputs, and write limits; strengthen existing-system assessment, behavior baselines, cross-module review, and integration verification.
