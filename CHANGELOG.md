@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-26-3
+
+- Require at least one independent reviewer for review-only work.
+
 ## 2026-12-26-2
 
 - Keep structure out of acceptance criteria so that structural findings follow the blocking rule.
