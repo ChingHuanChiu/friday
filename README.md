@@ -49,7 +49,7 @@ You can also call a workflow directly: `mail-summary`, `schedule-meeting`, `proj
 
 ## Engineering work
 
-Friday selects specialists by risk. Simple edits need none, ordinary fixes get a developer and an independent reviewer, and cross-module or sensitive changes use all four. It does not merge or deploy without your authorization.
+Friday selects specialists by risk. Simple documentation edits need none, ordinary fixes get a developer and an independent reviewer, and cross-module or sensitive changes use all four. It does not merge or deploy without your authorization.
 
 - [Engineering delivery](skills/engineering-delivery/SKILL.md): role selection, corrections, and the definition of done.
 - [Engineering principles](rules/engineering.md): apply to every language; [Python rules](rules/languages/python.md) load only for Python work. The target repository's own conventions take precedence.
