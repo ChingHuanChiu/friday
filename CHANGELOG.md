@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-26-4
+
+- Keep acceptance criteria no stricter than the user or target project asks.
+
 ## 2026-12-26-3
 
 - Require at least one independent reviewer for review-only work.
