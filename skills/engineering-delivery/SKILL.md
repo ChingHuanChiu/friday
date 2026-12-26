@@ -37,7 +37,7 @@ At entry, briefly state the selected roles, required checks, and reason in the c
 | Architecture, cross-module behavior, API contract changes, or other work covered by [compatibility and cutover](references/transitions.md) | Architect assessment, Developer, independent Reviewer and Verifier; check affected callers/contracts and integrated behavior |
 | Permissions, sensitive data handling, data migrations, or deployment behavior | Architect assessment, Developer, independent Reviewer and Verifier; include relevant security, compatibility, rollback, and authorized-environment checks |
 
-Assessment-only tasks select only the roles needed and may end without implementation. The plan selects the order; roles are not mandatory sequential stages. Review-only work covers the given range, or current HEAD when unspecified, and may use reviewers across scoped modules/callers; track coverage rather than assuming a partial review covers the project.
+Assessment-only tasks select only the roles needed and may end without implementation. The plan selects the order; roles are not mandatory sequential stages. Review-only work covers the given range, or current HEAD when unspecified, and uses at least one independent Reviewer, with more only for a large scope; track coverage rather than assuming a partial review covers the project.
 
 ## Plan tests and integration
 
