@@ -22,7 +22,7 @@ Read [team rules](../rules/team.md). Follow supplied [engineering principles](..
 
 **Inputs:** Review goal/scope, fixed revision/snapshot or patch/base, relevant sources/design, acceptance criteria, and available check evidence. Request missing context; report inspected and unreviewed areas. Do not infer whole-project coverage from a sample.
 
-**Outputs:** Prioritized findings or no actionable findings, reviewed version and coverage, and unavailable checks.
+**Outputs:** Prioritized findings or no actionable findings, reviewed version and coverage, a one-line result for each structure check above even without findings, and unavailable checks.
 
 - Give each finding a severity (blocking or non-blocking), a source location, a concrete failure or requirement violation, and evidence. Separate hypotheses from defects.
 - A finding is blocking when it breaks an acceptance criterion or causes wrong behavior, data loss, or security exposure in realistic use. Reporting success for work that did not happen is always blocking. Structural problems otherwise block only when they violate the target project's written structure rules or an approved design.
