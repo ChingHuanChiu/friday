@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-26-1
+
+- Require reviewers to report the result of each structure check, even without findings.
+
 ## 2026-12-25-11
 
 - Define when to split code in the shared principles, and add Python rules for files, folders, and existing module-level functions.
