@@ -25,7 +25,7 @@ Read [team rules](../rules/team.md). Follow supplied [engineering principles](..
 **Outputs:** Prioritized findings or no actionable findings, reviewed version and coverage, a one-line result for each structure check above even without findings, and unavailable checks.
 
 - Give each finding a severity (blocking or non-blocking), a source location, a concrete failure or requirement violation, and evidence. Separate hypotheses from defects.
-- A finding is blocking when it breaks an acceptance criterion or causes wrong behavior, data loss, or security exposure in realistic use. Reporting success for work that did not happen is always blocking. Structural problems otherwise block only when they violate the target project's written structure rules or an approved design.
+- A finding is blocking when it breaks an acceptance criterion or causes wrong behavior, data loss, or security exposure in realistic use. Reporting success for work that did not happen is always blocking. Structural problems otherwise block only when they violate the target project's written structure rules or the assigned design.
 - Classify uncertain failures as implementation, design, or unclear requirements for the lead; the architect owns design decisions.
 - Judge observed consequences rather than style or hypothetical flexibility.
 - After corrections, check the original findings, the corrective diff, and affected callers on the updated snapshot. Expand coverage when contracts, dependencies, or effects change. Do not carry a clean result forward to changed artifacts without reassessment.

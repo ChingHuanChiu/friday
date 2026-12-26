@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-26-5
+
+- Quote acceptance criteria from the user, target project, or cutover rules instead of restating them, and let requested restructuring count as a criterion.
+- Tie blocking structural findings to the assigned design, since no step approves a design.
+- Correct the README: only simple documentation edits skip the specialists.
+
 ## 2026-12-26-4
 
 - Keep acceptance criteria no stricter than the user or target project asks.
