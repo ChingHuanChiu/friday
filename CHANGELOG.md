@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-26-2
+
+- Keep structure out of acceptance criteria so that structural findings follow the blocking rule.
+
 ## 2026-12-26-1
 
 - Require reviewers to report the result of each structure check, even without findings.
