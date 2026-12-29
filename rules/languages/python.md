@@ -28,21 +28,25 @@ Apply these with the shared [engineering principles](../engineering.md) when des
 - Omit docstrings for tests and self-explanatory members such as `to_dict`, `from_dict`, and simple properties.
 
 ```python
-async def fetch_quotes(
-    symbols: list[str],
-    *,
-    timeout: float = 5.0,
-) -> dict[str, Quote]:
-    """Fetch quotes in batch so callers see a consistent snapshot.
+class QuoteClient:
+    """Keep quote access in one place so callers handle one error type."""
 
-    Args:
-        symbols: Symbols to query.
-        timeout: Timeout in seconds for each request.
+    async def fetch_quotes(
+        self,
+        symbols: list[str],
+        *,
+        timeout: float = 5.0,
+    ) -> dict[str, Quote]:
+        """Fetch quotes in batch so callers see a consistent snapshot.
 
-    Returns:
-        Quotes keyed by symbol. Symbols with no data are omitted.
+        Args:
+            symbols: Symbols to query.
+            timeout: Timeout in seconds for each request.
 
-    Raises:
-        QuoteServiceError: If the service is unreachable or returns malformed data.
-    """
+        Returns:
+            Quotes keyed by symbol. Symbols with no data are omitted.
+
+        Raises:
+            QuoteServiceError: If the service is unreachable or returns malformed data.
+        """
 ```

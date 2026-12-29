@@ -29,3 +29,19 @@ When guidance conflicts, follow this order: current user instructions; the targe
 ## Assess compliance
 
 Reviewers flag evidenced violations with the smallest sufficient correction; an absent interface or unused pattern alone is not a defect. Verifiers check relevant behavior/contracts without treating runtime success as proof of architectural compliance.
+
+## Blocking findings
+
+A finding is blocking when it breaks an acceptance criterion or causes wrong behavior, data loss, or security exposure in realistic use. Reporting success for work that did not happen is always blocking. Structural problems otherwise block only when they violate the target project's written structure rules or the assigned design.
+
+## Specialist reports
+
+Each engineering specialist returns the same five report fields, in conversation or an assigned report, plus role-specific outputs:
+
+- **Version:** Inspected revision/build or patch/base snapshot.
+- **Coverage:** Assigned and actually inspected areas or acceptance criteria.
+- **Result:** Changes, prioritized findings, or passed/failed/blocked criteria.
+- **Evidence:** Source locations, commands/actions with results, and relevant artifact paths.
+- **Remaining:** Unreviewed areas, unavailable checks, unresolved issues, and needed decisions; explicitly say when none remain.
+
+Keep reports proportional to scope. No separate file is required.

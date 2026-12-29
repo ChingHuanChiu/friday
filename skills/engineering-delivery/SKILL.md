@@ -11,7 +11,7 @@ Read [engineering principles](../../rules/engineering.md) on engineering entry, 
 
 ## Plan and assign responsibility
 
-1. Establish the goal, authorized actions, acceptance criteria, current revision and changes, and known evidence gaps. Quote acceptance criteria from the user, target project, or applicable cutover rules; report stricter readings as suggestions. Judge unrequested structure only by the blocking rule under [shared collaboration rules](#shared-collaboration-rules). An inspection or explanation request does not authorize implementation or service changes.
+1. Establish the goal, authorized actions, acceptance criteria, current revision and changes, and known evidence gaps. Quote acceptance criteria from the user, target project, or applicable cutover rules; report stricter readings as suggestions. Judge unrequested structure only by the [blocking rule](../../rules/engineering.md#blocking-findings). An inspection or explanation request does not authorize implementation or service changes.
 2. Scale the plan to scope and risk. Identify covered and unreviewed areas, prioritize evidenced problems by benefit, cost, and risk, and divide work into verifiable units. Give each unit a boundary, an owner, its dependencies, acceptance evidence, and a status.
 3. For behavior changes, state what must be preserved and what is intended to change, including relevant contracts and operational limits. Check preserved behavior against a repeatable baseline and intended changes against acceptance criteria. A new system has no predecessor, so use its requirements as the baseline. Ask for a decision before changing questionable existing behavior.
 4. For substantial work, plan runnable increments with acceptance evidence at each stage. Establish a minimal end-to-end path early, then expand it. A passing component does not prove that the system is complete.
@@ -19,7 +19,7 @@ Read [engineering principles](../../rules/engineering.md) on engineering entry, 
 
 Keep small work in the conversation as a single unit, and keep resumable plans in the [shared task record](references/task-record.md). Adjust the plan when evidence changes; architecture and implementation details come from their owners. Involve the user for unresolved product or scope decisions, not routine steps already authorized.
 
-Select only the contributions needed. Claude Code's registered agents already carry their role files, so do not read or pass those files. On other hosts, locate the selected roles through [team.json](../friday/team.json):
+Select only the contributions needed. Claude Code's registered agents already carry their role files, so do not read or pass those files. On other hosts, use the role files linked below:
 
 | Contribution | Owner |
 |---|---|
@@ -49,12 +49,11 @@ For parallel development, agree on shared contracts and dependencies first. Assi
 
 ## Shared collaboration rules
 
-- **Handoff:** Follow the team handoff list. Add the design, owned files or worktree, and the five report fields below or an absolute path to them. Prefer compact references over conversation copies.
+- **Handoff:** Follow the team handoff list. Add the design and owned files or worktree. Specialists return the [report fields](../../rules/engineering.md#specialist-reports). Prefer compact references over conversation copies.
 - **Stable evidence:** Review/verification results apply to a fixed revision/build or patch/base. Pause shared-tree writers or use isolated artifacts. Each completed unit reruns affected checks; require integrated acceptance across affected units before claiming the overall goal complete.
 - **Correction:** Route by the evidence needed. The developer reproduces failures, investigates root causes, and fixes implementation defects. Use the verifier for independent reproduction or environment checks, the reviewer for logic and impact analysis, and the architect for design decisions. Product questions go to the user. After two unsuccessful correction rounds for the same issue, stop: write down the premise both fixes shared and test it before attempting another fix or redesign.
 - **Recheck after correction:** The developer reruns affected checks and supplies the updated revision.
-  - A finding is blocking when it breaks an acceptance criterion or causes wrong behavior, data loss, or security exposure in realistic use. Reporting success for work that did not happen is always blocking. Structural problems otherwise block only when they violate the target project's written structure rules or the assigned design.
-  - For blocking findings, or fixes that change a contract or have wider effects, a fresh reviewer checks the original findings, the corrective diff, and affected callers. A fresh verifier reruns affected acceptance criteria when verification is required.
+  - For [blocking findings](../../rules/engineering.md#blocking-findings), or fixes that change a contract or have wider effects, a fresh reviewer checks the original findings, the corrective diff, and affected callers. A fresh verifier reruns affected acceptance criteria when verification is required.
   - Report other findings, or have the developer fix them and the lead confirm the diff and checks without another review round.
   - If the key safety fact remains unproven, add a verifier or report the work as partial.
   - Carry forward unaffected evidence only when the lead records why it still applies. A prior clean result never approves changed artifacts.
@@ -63,18 +62,6 @@ For parallel development, agree on shared contracts and dependencies first. Assi
 Friday dispatches specialists directly. Start sequentially and parallelize only independent work with isolated artifacts, within host limits. Collect results and release workers through supported controls. Without delegation, label permitted combined-role work as single-agent and required independent checks as pending; never impersonate separate workers.
 
 Claude defaults development to Sonnet; escalate through supported host controls when complexity or failure evidence warrants it, retaining task/patch/check context. Codex uses its supported configured model, not the `sonnet` role field. Report unavailable overrides.
-
-## Specialist reports
-
-Each specialist returns the same five report fields, in conversation or an assigned report, plus role-specific outputs:
-
-- **Version:** Inspected revision/build or patch/base snapshot.
-- **Coverage:** Assigned and actually inspected areas or acceptance criteria.
-- **Result:** Changes, prioritized findings, or passed/failed/blocked criteria.
-- **Evidence:** Source locations, commands/actions with results, and relevant artifact paths.
-- **Remaining:** Unreviewed areas, unavailable checks, unresolved issues, and needed decisions; explicitly say when none remain.
-
-Keep reports proportional to scope. No separate file is required.
 
 ## Definition of done
 

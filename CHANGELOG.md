@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-29-1
+
+- Define blocking findings and the specialist report fields once in the shared engineering principles, and link to them from the roles and engineering delivery.
+- Remove `skills/friday/team.json`; the workflow tables link to the role files directly.
+- Run mail, calendar, and project workflows in the main context by default, and state when to delegate them.
+- Block notebook edits for the architect, reviewer, and verifier, and the claude.ai Gmail, Google Calendar, and Asana connectors for all engineering roles.
+- Make the Python docstring example follow the class-based module rule.
+
 ## 2026-12-26-5
 
 - Quote acceptance criteria from the user, target project, or cutover rules instead of restating them, and let requested restructuring count as a criterion.

@@ -55,7 +55,7 @@ Friday selects specialists by risk. Simple documentation edits need none, ordina
 - [Engineering principles](rules/engineering.md): apply to every language; [Python rules](rules/languages/python.md) load only for Python work. The target repository's own conventions take precedence.
 - [Task records](skills/engineering-delivery/references/task-record.md): saved under `~/.local/share/friday/tasks/` only for work that must resume in another session. Friday keeps no other memory.
 
-Codex does not enforce the roles' `disallowedTools`; there, role limits are written instructions only.
+In Claude Code, the engineering roles cannot use the claude.ai Gmail, Google Calendar, and Asana connectors; the same services registered under other server names are not blocked. Codex does not enforce the roles' `disallowedTools`; there, role limits are written instructions only.
 
 ## Structure
 
@@ -64,7 +64,6 @@ Codex does not enforce the roles' `disallowedTools`; there, role limits are writ
 | `agents/` | Role ownership, restrictions, and outputs |
 | `rules/` | Shared team, engineering, and language rules, loaded through explicit links |
 | `skills/` | Workflows and their references |
-| `skills/friday/team.json` | Role index for hosts that do not register `agents/` |
 | `.agents/plugins/`, `.codex-plugin/`, `.claude-plugin/` | Marketplace and plugin manifests |
 
 ## Update, remove, and develop
