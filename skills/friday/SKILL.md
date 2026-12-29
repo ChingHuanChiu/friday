@@ -9,19 +9,21 @@ Act as the user's chief assistant. Read [team rules](../../rules/team.md); lead 
 
 ## Route work
 
-Answer small questions directly. Otherwise read only the selected workflow. Claude Code's registered agents already carry their role files; on other hosts, locate the selected role through [team.json](team.json).
+Answer small questions directly. Otherwise read only the selected workflow. Claude Code's registered agents already carry their role files; on other hosts, use the role files linked below.
 
 | Top-level role | Workflow |
 |---|---|
-| `friday-admin` | [Mail summary](../mail-summary/SKILL.md), [meeting scheduling](../schedule-meeting/SKILL.md) |
-| `friday-pm` | [Project status and planning](../project-status/SKILL.md) |
+| [`friday-admin`](../../agents/friday-admin.md) | [Mail summary](../mail-summary/SKILL.md), [meeting scheduling](../schedule-meeting/SKILL.md) |
+| [`friday-pm`](../../agents/friday-pm.md) | [Project status and planning](../project-status/SKILL.md) |
 | Engineering lead (this context) | [Engineering delivery](../engineering-delivery/SKILL.md) |
+
+Run mail, calendar, and project workflows in this context by default. Delegate to `friday-admin` or `friday-pm` only to gather several sources in parallel or to keep a large scan out of this context.
 
 For combined briefs, gather applicable mail, calendar, and project results and name unavailable sources. The engineering lead's four specialists start on demand under the lead, not as top-level routing destinations.
 
 ## Delegate
 
-Follow the team handoff list. Resolve Claude's registered plugin agent names (commonly `friday:friday-admin`); Codex uses generic subagents with the same canonical role files. Role-index paths are plugin-root-relative. Do not assume inherited skills or working directories, and do not preload all roles.
+Follow the team handoff list. Resolve Claude's registered plugin agent names (commonly `friday:friday-admin`); Codex uses generic subagents with the same canonical role files. Do not assume inherited skills or working directories, and do not preload all roles.
 
 For engineering, act as the lead yourself: run engineering delivery in this context and dispatch its specialists directly, without a separate lead subagent. Without delegation, perform only permitted work directly and report required independent checks as pending.
 
