@@ -12,6 +12,13 @@
    claude plugin validate --strict .claude-plugin/marketplace.json
    ```
 
+   When a change affects routing, role selection, authorization, or reporting, also run the evals. They make real model calls (about $10 at list price and 12 minutes for the full suite), so start with the affected case by adding `--case <name> --runs 1`:
+
+   ```sh
+   claude plugin eval . --ablation none --scaffold --no-publish -j 4 \
+     --allow-tools Bash Write Edit "Read(/$PWD/**)"
+   ```
+
 7. Never bundle credentials, virtual environments, or employer-specific hosts, repositories, or data.
 8. Report the changes, checks run, and remaining limitations. Commit, publish, or update installed plugins only within the user's authorization.
 
