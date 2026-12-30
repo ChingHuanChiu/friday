@@ -28,7 +28,7 @@ Select only the contributions needed. Claude Code's registered agents already ca
 | Independently assess code/design, trace consequences, prioritize evidenced findings | [Reviewer](../../agents/friday-reviewer.md) |
 | Independently check actual behavior/contracts and affected integrations | [Verifier](../../agents/friday-verifier.md) |
 
-At entry, briefly state the selected roles, required checks, and reason in the conversation or existing task record. Use the highest applicable risk below; reclassify when investigation or changes expand the scope. File count alone does not establish risk. Adding an implementation or optional parameter within one module is a local logic change when existing callers are unaffected and no higher-risk row applies.
+When the user invokes Friday or this workflow, that is their request to start the roles selected below. Start them without asking again, and do not skip a required role because the change looks small. At entry, briefly state the selected roles, required checks, and reason in the conversation or existing task record. Use the highest applicable risk below; reclassify when investigation or changes expand the scope. File count alone does not establish risk. Adding an implementation or optional parameter within one module is a local logic change when existing callers are unaffected and no higher-risk row applies.
 
 | Task and risk | Default roles and acceptance |
 |---|---|

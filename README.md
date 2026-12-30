@@ -64,6 +64,7 @@ In Claude Code, the engineering roles cannot use the claude.ai Gmail, Google Cal
 | `agents/` | Role ownership, restrictions, and outputs |
 | `rules/` | Shared team, engineering, and language rules, loaded through explicit links |
 | `skills/` | Workflows and their references |
+| `evals/` | Behavior tests for routing, role selection, and authorization |
 | `.agents/plugins/`, `.codex-plugin/`, `.claude-plugin/` | Marketplace and plugin manifests |
 
 ## Update, remove, and develop

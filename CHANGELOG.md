@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30-1
+
+- Add `claude plugin eval` cases for a small bug, review-only work, an irreversible migration, and missing Gmail access, and document how to run them.
+- Treat invoking Friday as the request to start the required engineering roles. In the migration eval, the lead had skipped them because the host starts subagents only when the user asks.
+
 ## 2026-12-29-1
 
 - Define blocking findings and the specialist report fields once in the shared engineering principles, and link to them from the roles and engineering delivery.
